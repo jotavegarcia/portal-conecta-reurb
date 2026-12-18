@@ -13,6 +13,7 @@ Interface front-end responsiva desenvolvida para apresentação e navegação da
 - CSS3
 - JavaScript (Vanilla)
 - Remix Icon
+- Supabase
 
 ## 🔒 Observação sobre dados
 Este repositório contém apenas a camada de interface pública / dados demonstrativos fictícios. Nenhum dado real de clientes, documentos ou credenciais está armazenado aqui.
