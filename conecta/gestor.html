@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        Painel do Gestor | Legaliza REURB
+    </title>
+    <meta name="theme-color" content="#0B0D10">
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="icon" type="image/png" href="assets/img/logosis.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="./css/styles.css" rel="stylesheet" />
+</head>
+<body class="gestor-layout">
+
+    <!-- =========================================================
+   ARQUIVO: gestor.html
+   PAINEL DO GESTOR
+   ========================================================= -->
+    <!-- =========================================================
+   COMPONENTE: MENU LATERAL FIXO (CORPORATIVO)
+   Avisos, Dashboard, Clientes, Contratos, Perfil
+   
+   ========================================================= -->
+
+    <!-- ================= MENU LATERAL FIXO (CORPORATIVO) ================= -->
+    <aside class="gestor-app-sidebar">
+        <div class="gestor-sidebar-header">
+            <div class="gestor-logo-container">
+                <img src="assets/img/logosis.png" alt="Logo SisREURB" style="height: 26px;" onerror="this.style.display='none'">
+            </div>
+            <div class="gestor-sidebar-brand">SIS-<span>REURB</span></div>
+        </div>
+
+        <div class="gestor-user-mini">
+            <div class="gestor-avatar-circle">GC</div>
+            <div class="gestor-user-info">
+                <strong>Gabriel Costa</strong>
+                <small>Gestor Público</small>
+            </div>
+        </div>
+
+        <nav class="gestor-nav-menu">
+
+            <div class="gestor-nav-item active" data-view-btn="avisos">
+                <i class="ri-notification-3-line"></i>
+                <span>Avisos</span>
+            </div>
+
+            <div class="gestor-nav-item" data-view-btn="dashboard">
+                <i class="ri-dashboard-line"></i>
+                <span>Dashboard</span>
+            </div>
+
+            <div class="gestor-nav-item" data-view-btn="clientes">
+                <i class="ri-user-search-line"></i>
+                <span>Clientes</span>
+            </div>
+
+            <div class="gestor-nav-item" data-view-btn="contratos">
+                <i class="ri-file-text-line"></i>
+                <span>Contratos</span>
+            </div>
+
+            <div class="gestor-nav-item" data-view-btn="perfil">
+                <i class="ri-user-settings-line"></i>
+                <span>Perfil</span>
+            </div>
+        </nav>
+
+        <div class="gestor-sidebar-footer">
+            <a href="index.html" class="gestor-btn-sair"><i class="ri-logout-box-r-line"></i> Sair do Painel</a>
+        </div>
+    </aside>
+
+    <!-- ================= ÁREA PRINCIPAL ================= -->
+    <main class="gestor-main-wrapper">
+
+        <!-- BARRA SUPERIOR DE CONTEXTO -->
+        <header class="gestor-top-bar">
+            <h1 id="gestor-view-title">Mural de Avisos</h1>
+            <div class="gestor-cidade-badge">
+                <i class="ri-map-pin-2-fill" style="color: var(--g-yellow);"></i> Aparecida de Goiânia - GO
+            </div>
+        </header>
+
+        <!-- ================= VIEW 1: AVISOS ================= -->
+        <section id="view-avisos" class="gestor-view active">
+            <div class="gestor-panel">
+                <div class="gestor-panel-header">
+                    <h2>Mural de Avisos e Comunicados</h2>
+                </div>
+                <p style="color: var(--g-text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                    Envie e gerencie os avisos que aparecem no painel dos beneficiários e da equipe.
+                </p>
+
+                <!-- CARD 1 -->
+                <div class="gestor-aviso-card">
+                    <div class="gestor-aviso-header">
+                        <strong>Início dos Levantamentos Topográficos</strong>
+                        <small>10/02/2026</small>
+                    </div>
+                    <p>
+                        Comunicamos aos moradores do Setor Bueno que a equipe técnica iniciará a medição dos lotes na
+                        próxima segunda-feira.
+                    </p>
+                </div>
+
+                <!-- CARD 2 -->
+                <div class="gestor-aviso-card">
+                    <div class="gestor-aviso-header">
+                        <strong>Reunião Comunitária de Esclarecimento</strong>
+                        <small>15/02/2026</small>
+                    </div>
+                    <p>
+                        Convidamos todos os beneficiários para a apresentação das etapas da Regularização Fundiária no
+                        Salão Comunitário.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= VIEW 2: DASHBOARD ================= -->
+        <section id="view-dashboard" class="gestor-view">
+
+            <!-- CARDS DE ESTATÍSTICA (KPIs) -->
+            <div class="gestor-kpi-grid">
+                <div class="gestor-kpi-card">
+                    <div class="gestor-kpi-top">
+                        <span class="gestor-kpi-title">Contratos Totais</span>
+                    </div>
+                    <div class="gestor-kpi-val">1.284</div>
+                    <div class="gestor-kpi-sub up"><i class="ri-arrow-up-line"></i> +12% esse mês</div>
+                </div>
+
+                <div class="gestor-kpi-card">
+                    <div class="gestor-kpi-top">
+                        <span class="gestor-kpi-title">Contratos Ativos</span>
+
+                    </div>
+                    <div class="gestor-kpi-val">1.016</div>
+                    <div class="gestor-kpi-sub up"><i class="ri-arrow-up-line"></i> +8% esse mês</div>
+                </div>
+
+                <div class="gestor-kpi-card">
+                    <div class="gestor-kpi-top">
+                        <span class="gestor-kpi-title">Pendentes</span>
+                    </div>
+                    <div class="gestor-kpi-val">268</div>
+                    <div class="gestor-kpi-sub" style="color: var(--g-text-muted);">Revisão técnica</div>
+                </div>
+
+                <div class="gestor-kpi-card">
+                    <div class="gestor-kpi-top">
+                        <span class="gestor-kpi-title">Polígonos</span>
+                    </div>
+                    <div class="gestor-kpi-val">143</div>
+                    <div class="gestor-kpi-sub up"><i class="ri-arrow-up-line"></i> Mapeamento ativo</div>
+                </div>
+            </div>
+
+            <!-- PAINEL DE VISÃO GERAL -->
+            <div class="gestor-panel">
+                <div class="gestor-panel-header">
+                    <h2>Resumo dos Projetos Urbanos</h2>
+                </div>
+                <p style="color: var(--g-text-muted); font-size: 0.9rem;">
+                    Aqui você pode visualizar o andamento geral dos levantamentos topográficos e análise fundiária do
+                    município.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- ================= VIEW 3: CLIENTES ================= -->
+        <section id="view-clientes" class="gestor-view">
+            <div class="gestor-panel">
+                <div class="gestor-panel-header">
+                    <h2>Gestão de Clientes do Município</h2>
+                </div>
+                <table class="gestor-table">
+                    <thead>
+                        <tr>
+                            <th>Nome / Beneficiário</th>
+                            <th>Processo</th>
+                            <th>Lote / Endereço</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Marcos Silva</strong></td>
+                            <td>REU-2026-001234</td>
+                            <td>Rua das Palmeiras, 44</td>
+                            <td><span class="gestor-badge-status badge-verde">Cliente Ativo</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ana Souza</strong></td>
+                            <td>REU-2026-001567</td>
+                            <td>Av. Brasil, Q. 12 L. 05</td>
+                            <td><span class="gestor-badge-status badge-amarelo">Análise Pendente</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 4: CONTRATOS ================= -->
+        <section id="view-contratos" class="gestor-view">
+            <div class="gestor-panel">
+                <div class="gestor-panel-header">
+                    <h2>Contratos de Regularização</h2>
+                </div>
+                <p style="color: var(--g-text-muted); font-size: 0.9rem;">
+                    Listagem e gestão de minutas digitais e contratos firmados.
+                </p>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 5: PERFIL ================= -->
+        <section id="view-perfil" class="gestor-view">
+            <div class="gestor-panel" style="max-width: 600px;">
+                <div class="gestor-panel-header">
+                    <h2>Perfil do Gestor</h2>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label style="display:block; font-size: 0.8rem; color: var(--g-text-muted);">Nome do Gestor:</label>
+                    <strong style="font-size: 1rem;">Gabriel Costa</strong>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label style="display:block; font-size: 0.8rem; color: var(--g-text-muted);">Cargo / Função:</label>
+                    <strong>Gestor Público — Prefeitura de Aparecida de Goiânia</strong>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script defer="" src="./js/main.js">
+    </script>
+</body>
+
+</html>

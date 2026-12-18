@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Área do Cliente | Legaliza REURB</title>
+    <meta
+      name="description"
+      content="Acompanhe o andamento do seu processo de regularização fundiária, acesse contratos, documentos e boletos."
+    />
+    <meta name="theme-color" content="#FAF9F6" />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <link rel="icon" type="image/png" href="assets/img/logosis.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link href="./css/styles.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      crossorigin=""
+      defer
+    ></script>
+  </head>
+  <body class="sisreurb-bg">
+    <!-- =========================================================
+   ARQUIVO: cliente.html
+   ÁREA DO CLIENTE
+   ========================================================= -->
+    <!-- =========================================================
+   COMPONENTE: MENU LATERAL RETRÁTIL
+   Acompanhamento, Contrato, Documentos, Boleto, Dúvidas
+   ========================================================= -->
+
+    <!-- OVERLAY MÁSCARA ESCURA -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- MENU LATERAL / SIDEBAR RETRÁTIL -->
+    <button class="sisreurb-menu-toggle-btn" id="sidebar-open-btn">
+      <i class="ri-menu-line"></i>
+    </button>
+    <aside class="sisreurb-sidebar" id="sisreurb-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div
+            class="cliente-logo-container"
+            data-view-btn="inicio"
+            title="Voltar ao Início do Painel"
+          >
+            <img
+              src="assets/img/conecta-reurb-logo-transparent.png"
+              alt="Logo Conecta Reurb"
+              onerror="this.style.display = 'none'"
+            />
+          </div>
+        </div>
+        <button
+          class="sidebar-close-btn"
+          id="sidebar-close-btn"
+          aria-label="Fechar menu"
+        >
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-user-card">
+        <div class="sidebar-user-avatar">MS</div>
+        <div class="sidebar-user-info">
+          <strong>Marcos Silva</strong>
+          <span>REU-2026-001234</span>
+          <span class="sisreurb-status-cliente">
+            <span class="dot"></span>
+            <span>Cliente Ativo</span>
+          </span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-item" data-view-btn="meu-cadastro">
+          <div class="sidebar-nav-item-left">
+            <i class="ri-user-line"></i>
+            <span>Meu Cadastro</span>
+          </div>
+        </div>
+
+        <div class="sidebar-nav-item" data-view-btn="acompanhamento">
+          <div class="sidebar-nav-item-left">
+            <i class="ri-route-line"></i>
+            <span>Meu Projeto</span>
+          </div>
+        </div>
+
+        <div class="sidebar-nav-item" data-view-btn="meu-lote">
+          <div class="sidebar-nav-item-left">
+            <i class="ri-map-pin-line"></i>
+            <span>Meu Lote</span>
+          </div>
+        </div>
+
+        <div class="sidebar-nav-item" data-view-btn="contrato">
+          <div class="sidebar-nav-item-left">
+            <i class="ri-file-text-line"></i>
+            <span>Segunda Via do Contrato</span>
+          </div>
+        </div>
+
+        <div class="sidebar-nav-item" data-view-btn="documentos">
+          <div class="sidebar-nav-item-left">
+            <i class="ri-upload-cloud-2-line"></i>
+            <span>Envio de Documentos</span>
+          </div>
+          <span class="sidebar-badge">2</span>
+        </div>
+
+        <div class="sidebar-nav-item" data-view-btn="boleto">
+          <div class="sidebar-nav-item-left">
+            <i class="ri-bill-line"></i>
+            <span>Segunda Via do Boleto</span>
+          </div>
+          <span class="sidebar-badge">1</span>
+        </div>
+
+        <div class="sidebar-nav-item" data-view-btn="duvidas">
+          <div class="sidebar-nav-item-left">
+            <i class="ri-question-line"></i>
+            <span>Dúvidas Frequentes</span>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="cliente-btn-sair"
+          ><i class="ri-logout-box-r-line"></i> Sair do Painel</a
+        >
+      </div>
+    </aside>
+
+    <div class="sisreurb-shell">
+      <main id="cliente-app">
+        <!-- ==================== VIEW 1: INÍCIO ==================== -->
+        <section id="view-inicio" class="cliente-view active">
+          <div class="sisreurb-topo-row">
+            <div class="sisreurb-saudacao-card">
+              <div class="sisreurb-saudacao-compacta">
+                <h1>Olá, Marcos!</h1>
+                <p>
+                  Aqui você acompanha seu processo de forma simples e segura.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sisreurb-card-processo">
+            <div class="sisreurb-processo-topo">
+              <div class="sisreurb-processo-col">
+                <div>
+                  <label>Processo REURB</label>
+                  <div class="valor-grande">REU-2026-001234</div>
+                </div>
+              </div>
+
+              <div class="sisreurb-contratos-box">
+                <div>
+                  <label>Contratos disponíveis</label>
+                  <div class="data">1 contrato disponível</div>
+                  <button
+                    class="btn-outline cliente-link-direto"
+                    data-view-btn="contrato"
+                  >
+                    Acessar Contrato
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sisreurb-timeline-row">
+              <div class="sisreurb-timeline">
+                <div class="sisreurb-timeline-step done">
+                  <span class="sisreurb-timeline-circle"
+                    ><i class="ri-check-line"></i
+                  ></span>
+                  <strong>Cadastro</strong>
+                  <small>Concluído (12/01)</small>
+                </div>
+                <div class="sisreurb-timeline-step done">
+                  <span class="sisreurb-timeline-circle"
+                    ><i class="ri-check-line"></i
+                  ></span>
+                  <strong>Documentação</strong>
+                  <small>Concluído (28/01)</small>
+                </div>
+                <div class="sisreurb-timeline-step atual">
+                  <span class="sisreurb-timeline-circle"></span>
+                  <strong>Análise técnica</strong>
+                  <small>Em andamento</small>
+                </div>
+                <div class="sisreurb-timeline-step futuro">
+                  <span class="sisreurb-timeline-circle"></span>
+                  <strong>Projeto</strong>
+                  <small>Pendente</small>
+                </div>
+                <div class="sisreurb-timeline-step futuro">
+                  <span class="sisreurb-timeline-circle"></span>
+                  <strong>Titulação</strong>
+                  <small>Pendente</small>
+                </div>
+              </div>
+            </div>
+            <!-- Fim .sisreurb-timeline-row -->
+          </div>
+          <!-- Fim .sisreurb-card-processo -->
+
+          <!-- AGORA O ALERTA E A AJUDA FICAM DENTRO DA SECTION INÍCIO -->
+          <div class="sisreurb-alerta">
+            <span class="sisreurb-alerta-icon"
+              ><i class="ri-error-warning-fill"></i
+            ></span>
+            <div class="sisreurb-alerta-texto">
+              <strong
+                >Você possui 2 pendências que precisam de sua atenção.</strong
+              >
+              <span>Regularize para evitar atrasos no seu processo.</span>
+            </div>
+            <button class="sisreurb-alerta-btn" data-view-btn="documentos">
+              Resolver agora <i class="ri-arrow-right-line"></i>
+            </button>
+          </div>
+
+          <div class="sisreurb-ajuda">
+            <div class="sisreurb-ajuda-bloco-texto">
+              <div class="sisreurb-ajuda-icone"></div>
+              <div class="sisreurb-ajuda-info">
+                <strong>Precisa de ajuda?</strong>
+                <span
+                  >Nossa equipe está pronta para te atender no WhatsApp ou
+                  Telefone.</span
+                >
+              </div>
+            </div>
+
+            <div class="sisreurb-ajuda-botoes">
+              <a
+                href="https://wa.me/556299253729?text=Olá,%20preciso%20de%20ajuda"
+                target="_blank"
+                class="btn-whatsapp"
+              >
+                <i class="ri-whatsapp-fill"></i>
+                <span>Falar no WhatsApp</span>
+              </a>
+              <a href="tel:+556240001234" class="btn-telefone">
+                <i class="ri-phone-fill"></i>
+                <span>Ligar agora</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: ACOMPANHAMENTO ==================== -->
+        <section id="view-acompanhamento" class="cliente-view">
+          <span class="cliente-voltar" data-voltar
+            ><i class="ri-arrow-left-line"></i> Voltar ao Início</span>
+          
+          <!-- QUADRO 1: SELETOR DE CONTRATO -->
+          <div class="cliente-painel">
+            <div class="projeto-contrato-selector-header">
+              <div>
+                <h2 style="font-size: 1.3rem; margin-bottom: 0.25rem">
+                  Meu Projeto
+                </h2>
+                <p style="font-size: 0.9rem; color: var(--text-muted)">
+                  Escolha qual contrato você deseja acompanhar:
+                </p>
+              </div>
+            </div>
+
+            <div class="projeto-contrato-barra">
+              <div class="projeto-contrato-campo">
+                <label for="seletor-contrato-projeto" class="cadastro-label"
+                  >Contrato selecionado</label
+                >
+                <select
+                  id="seletor-contrato-projeto"
+                  class="cadastro-input projeto-select-contrato"
+                >
+                  <option value="REU-2026-001234">
+                    Contrato REU-2026-001234 — Qd. 08 / Lt. 14 (Residencial Vale
+                    do Sol)
+                  </option>
+                  <option value="REU-2026-001890">
+                    Contrato REU-2026-001890 — Qd. 12 / Lt. 03 (Setor Central)
+                  </option>
+                </select>
+              </div> 
+            </div>
+          </div>
+
+          <!-- QUADRO 2: LINHA DO TEMPO DO PROJETO -->
+          <div class="cliente-painel acompanhamento-timeline-painel">
+            <h3 style="font-size: 1.1rem; margin-bottom: 1.15rem">
+              Etapas do Processo
+            </h3>
+            <div class="sisreurb-timeline-row">
+              <div class="sisreurb-timeline">
+                <div class="sisreurb-timeline-step done">
+                  <span class="sisreurb-timeline-circle"
+                    ><i class="ri-check-line"></i
+                  ></span>
+                  <strong>Cadastro</strong>
+                  <small>Concluído (12/01)</small>
+                </div>
+                <div class="sisreurb-timeline-step done">
+                  <span class="sisreurb-timeline-circle"
+                    ><i class="ri-check-line"></i
+                  ></span>
+                  <strong>Documentação</strong>
+                  <small>Concluído (28/01)</small>
+                </div>
+                <div class="sisreurb-timeline-step atual">
+                  <span class="sisreurb-timeline-circle"></span>
+                  <strong>Análise técnica</strong>
+                  <small>Em andamento</small>
+                </div>
+                <div class="sisreurb-timeline-step futuro">
+                  <span class="sisreurb-timeline-circle"></span>
+                  <strong>Projeto</strong>
+                  <small>Pendente</small>
+                </div>
+                <div class="sisreurb-timeline-step futuro">
+                  <span class="sisreurb-timeline-circle"></span>
+                  <strong>Titulação</strong>
+                  <small>Pendente</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- QUADRO 3: MENSAGENS / CONVERSA COM A EQUIPE -->
+          <div class="cliente-painel projeto-chat-painel">
+            <div class="projeto-chat-header">
+              <div>
+                <h3 style="font-size: 1.1rem; margin: 0">
+                  Mensagens da nossa Equipe
+                </h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem">
+                  Aqui você vê recados da nossa equipe e pode responder se tiver
+                  alguma dúvida.
+                </p>
+              </div>
+            </div>
+
+            <div
+              id="projeto-chat-lista"
+              class="projeto-chat-lista"
+              aria-live="polite"
+            ></div>
+
+            <form id="projeto-chat-form" class="projeto-chat-form">
+              <input
+                type="text"
+                id="projeto-chat-input"
+                class="cadastro-input projeto-chat-input"
+                placeholder="Escreva uma resposta ou dúvida para a equipe..."
+                required
+              />
+              <button type="submit" class="cliente-btn-acao">
+                <i class="ri-send-plane-line"></i> Enviar
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: CONTRATO ==================== -->
+        <section id="view-contrato" class="cliente-view">
+          <span class="cliente-voltar" data-voltar
+            ><i class="ri-arrow-left-line"></i> Voltar ao Início</span
+          >
+          <div class="cliente-painel">
+            <h2 style="font-size: 1.3rem; margin-bottom: 0.75rem">
+              Segunda Via do Contrato
+            </h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.25rem">
+              Baixe seu contrato digital assinado em formato PDF:
+            </p>
+            <button
+              class="btn-action"
+              onclick="alert('Download do contrato em PDF iniciado.')"
+            >
+              <i class="ri-download-2-line"></i> Baixar Contrato em PDF
+            </button>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: DOCUMENTOS ==================== -->
+        <section id="view-documentos" class="cliente-view">
+          <span class="cliente-voltar" data-voltar
+            ><i class="ri-arrow-left-line"></i> Voltar ao Início</span
+          >
+          <div class="cliente-painel">
+            <h2 style="font-size: 1.3rem; margin-bottom: 0.5rem">
+              Envio de Documentos Pendentes
+            </h2>
+            <p
+              style="
+                color: #d92d20;
+                font-size: 0.88rem;
+                margin-bottom: 1.25rem;
+                font-weight: 600;
+              "
+            >
+              Você possui 2 documentos pendentes de envio para prosseguimento do
+              projeto:
+            </p>
+
+            <div class="cliente-doc-item">
+              <span>Certidão de Casamento Atualizada</span>
+              <button
+                class="btn-outline"
+                onclick="alert('Anexar arquivo enviado.')"
+              >
+                Anexar PDF / Foto
+              </button>
+            </div>
+            <div class="cliente-doc-item">
+              <span>Comprovante de Endereço do Imóvel</span>
+              <button
+                class="btn-outline"
+                onclick="alert('Anexar arquivo enviado.')"
+              >
+                Anexar PDF / Foto
+              </button>
+            </div>
+
+            <button
+              class="btn-action"
+              style="margin-top: 1rem"
+              onclick="alert('Documentos enviados com sucesso!')"
+            >
+              <i class="ri-send-plane-line"></i> Enviar Documentos
+            </button>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 5: BOLETO ==================== -->
+        <section id="view-boleto" class="cliente-view">
+          <span class="cliente-voltar" data-voltar
+            ><i class="ri-arrow-left-line"></i> Voltar ao Início</span
+          >
+          <div class="cliente-painel">
+            <h2 style="font-size: 1.3rem; margin-bottom: 0.5rem">
+              Segunda Via do Boleto
+            </h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.25rem">
+              Emita a segunda via ou copie o código Pix/Linha digitável:
+            </p>
+
+            <div
+              style="
+                background: var(--bg-body);
+                border: 1px solid var(--border-light);
+                padding: 1rem;
+                border-radius: var(--radius-sm);
+                margin-bottom: 1rem;
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  font-weight: 700;
+                  margin-bottom: 0.25rem;
+                "
+              >
+                <span>Parcela 03/12</span>
+                <span style="color: #d92d20">Vencimento: 10/02/2026</span>
+              </div>
+              <div style="font-size: 1.2rem; font-weight: 800">R$ 250,00</div>
+            </div>
+
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap">
+              <button
+                class="btn-action"
+                onclick="alert('Linha digitável copiada!')"
+              >
+                <i class="ri-file-copy-line"></i> Copiar Código PIX
+              </button>
+              <button
+                class="btn-outline"
+                onclick="alert('Gerando boleto em PDF...')"
+              >
+                <i class="ri-printer-line"></i> Imprimir Boleto
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 6: DÚVIDAS ==================== -->
+        <section id="view-duvidas" class="cliente-view">
+          <span class="cliente-voltar" data-voltar
+            ><i class="ri-arrow-left-line"></i> Voltar ao Início</span
+          >
+          <div class="cliente-painel">
+            <h2 style="font-size: 1.3rem; margin-bottom: 1rem">
+              Dúvidas Frequentes (FAQ)
+            </h2>
+
+            <div class="cliente-faq-item">
+              <h4>Como Acompanho o meu projeto?</h4>
+              <p>
+                Abra “Meu projeto”. As etapas e datas aparecem quando são
+                registradas pela equipe. A ausência de etapas não significa que
+                seu processo esteja parado.
+              </p>
+            </div>
+            <div class="cliente-faq-item">
+              <h4>Como envio um documento?</h4>
+              <p>
+                Em “Envio de documentos”, abra uma solicitação pendente. Escolha
+                um arquivo PDF, PNG ou JPEG de até 10 MB e confirme. Aguarde a
+                mensagem de envio confirmado; o documento ficará em análise.
+              </p>
+            </div>
+            <div class="cliente-faq-item">
+              <h4>
+                Já paguei meu boleto, mas por que a parcela continua em aberto?
+              </h4>
+              <p>
+                A tela mostra o que a equipe registrou. Solicite à filial a
+                conferência do recebimento. Não efetue um segundo pagamento só
+                porque a baixa ainda não aparece.
+              </p>
+            </div>
+            <div class="cliente-faq-item">
+              <h4>Onde obtenho meu boleto?</h4>
+              <p>
+                Em “Segunda via do boleto” é fornecido os boletos
+                disponibilizados pela sua filial.
+              </p>
+            </div>
+            <div class="cliente-faq-item">
+              <h4>Tenho mais de um imóvel. Qual irá aparecer na tela?</h4>
+              <p>
+                No topo da página inicial existe um seletor de imóvel. Ele
+                altera a localização e o projeto em acompanhamento. Selecione o
+                imóvel desejado.
+              </p>
+            </div>
+          </div>
+
+          <div class="sisreurb-ajuda">
+            <div class="sisreurb-ajuda-bloco-texto">
+              <div class="sisreurb-ajuda-icone"></div>
+              <div class="sisreurb-ajuda-info">
+                <strong>Precisa de ajuda?</strong>
+                <span
+                  >Nossa equipe está pronta para te atender no WhatsApp ou
+                  Telefone.</span
+                >
+              </div>
+            </div>
+
+            <div class="sisreurb-ajuda-botoes">
+              <a
+                href="https://wa.me/556299253729?text=Olá,%20preciso%20de%20ajuda"
+                target="_blank"
+                class="btn-whatsapp"
+              >
+                <i class="ri-whatsapp-fill"></i>
+                <span>Falar no WhatsApp</span>
+              </a>
+              <a href="tel:+556240001234" class="btn-telefone">
+                <i class="ri-phone-fill"></i>
+                <span>Ligar agora</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 7: MEU LOTE ==================== -->
+        <section id="view-meu-lote" class="cliente-view">
+          <span class="cliente-voltar" data-voltar
+            ><i class="ri-arrow-left-line"></i> Voltar ao Início</span
+          >
+
+          <div class="cliente-painel">
+            <h2 style="font-size: 1.3rem; margin-bottom: 1.25rem">
+              Dados do Meu Lote
+            </h2>
+
+            <div class="lote-endereco-grid">
+              <div class="cliente-info-bloco">
+                <p>Logradouro:</p>
+                <div class="cliente-info-valor" data-campo="address">
+                  Rua das Palmeiras
+                </div>
+              </div>
+
+              <div class="cliente-info-bloco">
+                <p>Número:</p>
+                <div class="cliente-info-valor" data-campo="building_number">
+                  145
+                </div>
+              </div>
+
+              <div class="cliente-info-bloco">
+                <p>Bairro:</p>
+                <div class="cliente-info-valor" data-campo="neighborhood">
+                  Setor Central
+                </div>
+              </div>
+
+              <div class="cliente-info-bloco">
+                <p>Loteamento:</p>
+                <div class="cliente-info-valor" data-campo="subdivision">
+                  Residencial Vale do Sol
+                </div>
+              </div>
+
+              <div class="cliente-info-bloco">
+                <p>Quadra / Lote:</p>
+                <div class="cliente-info-valor" data-campo="block_lot">
+                  Qd. 08 / Lt. 14
+                </div>
+              </div>
+
+              <div class="cliente-info-bloco">
+                <p>CEP:</p>
+                <div class="cliente-info-valor" data-campo="postal_code">
+                  74000-000
+                </div>
+              </div>
+
+              <div class="cliente-info-bloco">
+                <p>Ponto de referência:</p>
+                <div class="cliente-info-valor" data-campo="reference_point">
+                  Próximo à escola municipal
+                </div>
+              </div>
+
+              <div class="cliente-info-bloco">
+                <p>Município:</p>
+                <div class="cliente-info-valor" data-campo="municipality">
+                  Goiânia
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cliente-painel lote-mapa-painel">
+            <div class="lote-mapa-header">
+              <div>
+                <h3>Localização</h3>
+                <p id="lote-coords-texto">
+                  Latitude -22.5516935 · Longitude -44.1256330
+                </p>
+              </div>
+              <a
+                id="lote-btn-rota"
+                href="https://www.google.com/maps/search/?api=1&query=-22.5516935,-44.1256330"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="lote-btn-rota"
+              >
+                Obter rota no Google Maps <i class="ri-arrow-right-up-line"></i>
+              </a>
+            </div>
+
+            <div
+              id="lote-mapa"
+              class="lote-mapa-canvas"
+              aria-label="Mapa da localização do lote"
+            ></div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 8: MEU CADASTRO ==================== -->
+        <section id="view-meu-cadastro" class="cliente-view">
+          <span class="cliente-voltar" data-voltar
+            ><i class="ri-arrow-left-line"></i> Voltar ao Início</span
+          >
+
+          <div class="cliente-painel">
+            <h2 style="font-size: 1.3rem; margin-bottom: 1.25rem">
+              Meu Cadastro
+            </h2>
+
+            <div class="cadastro-grid">
+              <div class="cliente-info-bloco">
+                <p>Nome completo:</p>
+                <div class="cliente-info-valor" data-campo="nome">
+                  Marcos Silva
+                </div>
+              </div>
+
+              <div class="cliente-info-bloco">
+                <p>Número do cadastro / processo:</p>
+                <div class="cliente-info-valor" data-campo="cadastro">
+                  REU-2026-001234
+                </div>
+              </div>
+
+              <div class="cliente-info-bloco">
+                <p>CPF:</p>
+                <div class="cliente-info-valor" data-campo="cpf">
+                  ***.***.***-00
+                </div>
+              </div>
+
+              <div class="cliente-info-bloco">
+                <p>E-mail:</p>
+                <div class="cliente-info-valor" data-campo="email">
+                  marcos.silva@email.com
+                </div>
+              </div>
+
+              <div class="cliente-info-bloco">
+                <p>Telefone:</p>
+                <div class="cliente-info-valor" data-campo="telefone">
+                  (62) 99999-0000
+                </div>
+              </div>
+
+              <div class="cliente-info-bloco">
+                <p>Filial:</p>
+                <div class="cliente-info-valor" data-campo="filial">
+                  Filial Goiânia — GO
+                </div>
+              </div>
+            </div>
+
+            <div class="cliente-info-bloco" style="margin-top: 1rem">
+              <p>
+                Encontrou alguma informação desatualizada ou incorreta? Solicite
+                a atualização abaixo:
+              </p>
+            </div>
+
+            <div class="cadastro-acoes">
+              <button
+                type="button"
+                class="cliente-btn-acao"
+                id="btn-abrir-solicitacao-cadastro"
+              >
+                <i class="ri-edit-line"></i> Solicitar alteração de dados
+              </button>
+            </div>
+
+            <form
+              id="form-solicitacao-cadastro"
+              class="cadastro-solicitacao-box"
+              hidden
+            >
+              <h3 style="font-size: 1rem; margin-bottom: 0.75rem">
+                O que você gostaria de alterar?
+              </h3>
+
+              <label for="campo-alteracao" class="cadastro-label"
+                >Campo a alterar</label
+              >
+              <select id="campo-alteracao" class="cadastro-input" required>
+                <option value="">Selecione um campo...</option>
+                <option value="email">E-mail</option>
+                <option value="telefone">Telefone</option>
+                <option value="nome">Nome completo</option>
+                <option value="outro">Outro dado cadastral</option>
+              </select>
+
+              <label for="novo-valor-cadastro" class="cadastro-label"
+                >Novo valor ou observação</label
+              >
+              <textarea
+                id="novo-valor-cadastro"
+                class="cadastro-textarea"
+                rows="3"
+                placeholder="Ex.: Atualizar telefone para (62) 98888-7777..."
+                required
+              ></textarea>
+
+              <div class="cadastro-form-botoes">
+                <button type="submit" class="cliente-btn-acao">
+                  Enviar solicitação
+                </button>
+                <button
+                  type="button"
+                  class="cadastro-btn-cancelar"
+                  id="btn-cancelar-solicitacao-cadastro"
+                >
+                  Cancelar
+                </button>
+              </div>
+
+              <p
+                id="mensagem-solicitacao-cadastro"
+                class="cadastro-mensagem"
+                role="status"
+                aria-live="polite"
+              ></p>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script defer="" src="./js/main.js"></script>
+  </body>
+</html>
